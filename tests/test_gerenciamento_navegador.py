@@ -4,10 +4,8 @@ Navegador real (Chromium/Playwright) para a etapa de 28/10/2026:
   * Gerenciamento de análises: listagem sem lixeira, botão Editar, cartões de
     empresa com busca e teclado, seleção, análises só da empresa, modal de
     confirmação (cancelar não exclui; confirmar exclui só a escolhida), volta.
-  * Topbar global com vidro uniforme e proteção até o topo: desfoque forte sem
-    máscara e acabamento arredondado, nas margens laterais da área
-    principal, título legível, sino e menu acima do cabeçalho, sem interceptar
-    cliques; em todas as páginas autenticadas e em 320–1920 px.
+  * Topbar global opaca e fixa ao topo, de borda a borda da área principal,
+    com título, sino e menu legíveis em 320–1920 px.
   * Bordas: divisórias com recuo nas pontas, realce de linha arredondado, coluna
     de ações compacta; sem células encobertas nem rolagem desnecessária a 1366 px.
 
@@ -33,7 +31,7 @@ _MEDIR_TOPBAR = """() => {
     const main = document.querySelector('.main-area');
     if (!topbar || !main) return null;
     const r = topbar.getBoundingClientRect(), m = main.getBoundingClientRect();
-    const antes = getComputedStyle(topbar, '::before'), depois = getComputedStyle(topbar, '::after');
+    const estilo = getComputedStyle(topbar);
     const titulo = topbar.querySelector('.topbar-title');
     const tb = titulo.getBoundingClientRect();
     const noTitulo = document.elementFromPoint(tb.left + 12, tb.top + tb.height / 2);
@@ -41,17 +39,12 @@ _MEDIR_TOPBAR = """() => {
     return {
         x0: r.left, x1: r.right, y0: r.top, y1: r.bottom, h: r.height,
         main_x0: m.left, main_x1: m.right, vw,
-        sticky: getComputedStyle(topbar).position,
-        fundo_proprio: getComputedStyle(topbar).backgroundColor,
-        borda_propria: getComputedStyle(topbar).borderTopColor,
-        anel: depois.boxShadow, cobertura: {antes: antes.inset || antes.top, depois: depois.inset || depois.top},
-        forte: {filtro: antes.backdropFilter || antes.webkitBackdropFilter, mascara: antes.maskImage || antes.webkitMaskImage,
-                eventos: antes.pointerEvents, z: antes.zIndex, conteudo: antes.content},
-        suave: {filtro: depois.backdropFilter || depois.webkitBackdropFilter, mascara: depois.maskImage || depois.webkitMaskImage,
-                eventos: depois.pointerEvents, z: depois.zIndex, conteudo: depois.content},
+        sticky: estilo.position,
+        fundo: estilo.backgroundColor,
+        filtro: estilo.backdropFilter,
+        borda_inferior: estilo.borderBottomWidth,
         titulo_visivel: !!noTitulo && !!noTitulo.closest('.topbar-title'),
         titulo_texto: titulo.textContent.replace(/\\s+/g, ' ').trim(),
-        suporte: CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)'),
     };
 }"""
 
@@ -187,7 +180,7 @@ class GerenciamentoNavegadorTests(NavegadorCase):
             pagina.context.close()
 
     # ----------------------------------------------------------------- topbar
-    def test_topbar_com_vidro_uniforme_em_todas_as_paginas(self):
+    def test_topbar_opaca_em_todas_as_paginas(self):
         for largura, altura in ((1920, 1080), (1366, 768), (768, 1024), (390, 844), (320, 568)):
             for email, caminhos in PAGINAS_TOPBAR.items():
                 pagina = self.abrir(largura, altura)
@@ -200,28 +193,12 @@ class GerenciamentoNavegadorTests(NavegadorCase):
                     m = pagina.evaluate(_MEDIR_TOPBAR)
                     ctx = f"{caminho} @ {largura}px"
                     self.assertIsNotNone(m, ctx)
-                    self.assertTrue(m["suporte"], "Chromium deve suportar backdrop-filter")
                     self.assertEqual(m["sticky"], "sticky", ctx)
-                    # Vidro uniforme, sem enfraquecer a base; acabamento sem filtro redundante.
-                    self.assertIn("blur(26px)", m["forte"]["filtro"], ctx)
-                    self.assertEqual(m["forte"]["mascara"], "none", ctx)
-                    self.assertEqual(m["suave"]["filtro"], "none", ctx)
-                    self.assertEqual(m["suave"]["mascara"], "none", ctx)
-                    self.assertEqual(m["forte"]["eventos"], "none", ctx)
-                    self.assertEqual(m["suave"]["eventos"], "none", ctx)
-                    self.assertEqual(m["fundo_proprio"], "rgba(0, 0, 0, 0)", f"{ctx}: o desfoque fica nas camadas, não num fundo opaco")
-                    # Anel da borda e brilho pintados pela camada de cima, que cobre também a borda (inset -1px).
-                    self.assertEqual(m["borda_propria"], "rgba(0, 0, 0, 0)", f"{ctx}: a borda do .topbar deve ser transparente ({m['borda_propria']})")
-                    self.assertIn("inset", m["anel"], f"{ctx}: o ::after deve pintar o anel e o brilho ({m['anel']})")
-                    self.assertEqual(m["cobertura"]["antes"], "-1px", ctx)
-                    self.assertEqual(m["cobertura"]["depois"], "-1px", ctx)
-                    # Faixa de ponta a ponta da área principal (desktop) ou da tela (celular).
-                    if largura >= 992:
-                        self.assertLessEqual(abs(m["x0"] - m["main_x0"]), 1, f"{ctx}: começa no limite da área de conteúdo ({m})")
-                        self.assertLessEqual(abs(m["main_x1"] - 14 - m["x1"]), 1, f"{ctx}: vai até a borda direita ({m})")
-                    else:
-                        self.assertLessEqual(m["x0"], 12, ctx)
-                        self.assertGreaterEqual(m["x1"], m["vw"] - 12, ctx)
+                    self.assertRegex(m["fundo"], r"^rgb\(", ctx)
+                    self.assertEqual(m["filtro"], "none", ctx)
+                    self.assertEqual(m["borda_inferior"], "1px", ctx)
+                    self.assertAlmostEqual(m["x0"], m["main_x0"] if largura >= 992 else 0, delta=1, msg=ctx)
+                    self.assertAlmostEqual(m["x1"], m["main_x1"] if largura >= 992 else m["vw"], delta=1, msg=ctx)
                     self.assertAlmostEqual(m["y0"], 0, delta=1, msg=ctx)
                     self.assertTrue(m["titulo_visivel"], f"{ctx}: título encoberto ({m['titulo_texto']})")
                     self.assertTrue(m["titulo_texto"], ctx)
