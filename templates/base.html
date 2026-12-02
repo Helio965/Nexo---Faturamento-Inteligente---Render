@@ -410,6 +410,20 @@
         });
       })();
 
+      /* O navegador pode manter o foco atrás da barra fixa quando o alvo ainda está na janela. */
+      (function () {
+        var conteudo = document.getElementById('conteudo');
+        var barra = document.querySelector('.topbar');
+        if (!conteudo || !barra) return;
+        conteudo.addEventListener('focusin', function (e) {
+          var alvo = e.target;
+          if (alvo === conteudo || !alvo.matches(':focus-visible') || alvo.closest('.modal')) return;
+          var caixa = alvo.getBoundingClientRect();
+          var limite = barra.getBoundingClientRect().bottom;
+          if (caixa.top < limite && caixa.bottom > 0) window.scrollBy(0, caixa.top - limite - 8);
+        });
+      })();
+
       /* ---- Valores dos KPIs: numa linha enquanto couber; a fonte só diminui até
              18px e, se ainda não couber, o valor quebra a linha (nunca é cortado) ---- */
       (function () {
