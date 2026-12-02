@@ -13,14 +13,14 @@
     <div class="page-head-actions">
         {# Gerenciar (editar/excluir) é feito por empresa, em fluxo próprio: a listagem
            geral só abre análises — nenhuma exclusão direta aqui. #}
-        <a href="{{ url_for('admin.analises_gerenciar') }}" class="btn-nexo" id="btnGerenciar"><i class="bi bi-pencil-square" aria-hidden="true"></i> Editar</a>
+        <a href="{{ url_for('admin.analises_gerenciar') }}" class="btn-ghost" id="btnGerenciar"><i class="bi bi-pencil-square" aria-hidden="true"></i> Editar</a>
         <a href="{{ url_for('admin.analise_nova') }}" class="btn-nexo"><i class="bi bi-plus-lg" aria-hidden="true"></i> Nova análise</a>
     </div>
 </div>
 
 {% if analises %}
 {# ---------------- Filtros visuais (empresas reais) ---------------- #}
-<div class="nexo-card mb-3">
+<section class="nexo-card operacao-filtros mb-3" aria-label="Filtros de análises">
     <div class="nexo-card-body">
         <div class="row g-3 align-items-end">
             <div class="col-12 col-md-5">
@@ -47,7 +47,7 @@
             </div>
         </div>
     </div>
-</div>
+</section>
 
 <div class="table-wrap">
     <div class="table-responsive-x">

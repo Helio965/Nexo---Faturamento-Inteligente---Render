@@ -7,18 +7,10 @@
    vínculo contratual. Layout sem sessão, sem CSRF e sem current_user: nenhum
    cookie de autenticação é emitido e nada do portal (dashboard, indicadores,
    histórico, PDFs ou dados da empresa) é carregado. #}
-{# Véu decorativo: desfoca só a imagem de fundo pública; atrás dele não há dado do portal. #}
-<div class="conta-encerrada-veu" aria-hidden="true"></div>
-<div class="auth-card conta-encerrada-card">
-    <div class="auth-brand">
-        <div class="auth-logo">
-            <img src="{{ url_for('static', filename='img/nexo-cubo-brilho.png') }}" alt="" width="253" height="279" decoding="async">
-        </div>
-        <p class="auth-eyebrow">NEXO <span>Faturamento Inteligente</span></p>
-        <div>
-            <h1 class="auth-title">Conta encerrada</h1>
-        </div>
-    </div>
+<div class="auth-card">
+    <header class="auth-card-head">
+        <h1 class="auth-title">Conta encerrada</h1>
+    </header>
 
     <p class="conta-encerrada-texto">O acesso ao portal desta empresa está indisponível porque o vínculo contratual com a NEXO foi encerrado.</p>
     <p class="conta-encerrada-texto">Para obter informações sobre sua situação contratual ou solicitar uma nova contratação, entre em contato com a equipe NEXO.</p>

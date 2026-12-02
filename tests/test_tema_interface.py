@@ -118,11 +118,10 @@ class FolhaClaraTests(unittest.TestCase):
 
     def test_sidebar_continua_escura_e_quase_opaca(self):
         corpo = next(c for s, c in _regras(FOLHA) if s == f"{PREFIXO} .sidebar" and "--text:" in c)
-        self.assertIn("--text:           #e8e9f0", corpo)
-        fundo = re.search(r"background:\s*rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)", corpo)
+        self.assertIn("--text:           #eeebf6", corpo)
+        fundo = re.search(r"background:\s*(#[0-9a-fA-F]{6})", corpo)
         self.assertIsNotNone(fundo, corpo)
-        self.assertGreaterEqual(float(fundo.group(4)), 0.95)
-        self.assertLess(_luminancia(tuple(int(fundo.group(i)) for i in (1, 2, 3))), 0.02)
+        self.assertLess(_luminancia(_rgb(fundo.group(1))), 0.02)
 
     def test_texto_em_gradiente_vira_cor_solida(self):
         corpo = next(c for s, c in _regras(FOLHA) if s == f"{PREFIXO} .page-head h1")
@@ -142,10 +141,11 @@ class FolhaClaraTests(unittest.TestCase):
             with self.subTest(borda=fundo):
                 self.assertGreaterEqual(_razao(tokens["--campo-borda"], tokens[fundo]), 3)
 
-    def test_ramos_sem_desfoque_e_com_transparencia_reduzida_ficam_claros(self):
-        """O fallback pinta a camada arredondada; o fundo dos cantos continua protegido."""
-        self.assertRegex(FOLHA, r"@media \(prefers-reduced-transparency: reduce\) \{\s*html\[data-theme=\"light\"\] \.topbar::before \{ background: #ffffff")
-        self.assertRegex(FOLHA, r"@supports not \(\(backdrop-filter: blur\(1px\)\).*\{\s*html\[data-theme=\"light\"\] \.topbar::before \{ background: #ffffff")
+    def test_barra_de_topo_usa_superficie_opaca_nos_dois_temas(self):
+        barra = next(c for seletor, c in _regras(ESCURO) if seletor == ".topbar")
+        self.assertIn("background: var(--bg)", barra)
+        self.assertNotIn("backdrop-filter", barra)
+        self.assertNotIn(".topbar::before", FOLHA)
 
     def test_indicador_de_foco_dos_componentes_sobre_outros_fundos(self):
         """Medidos em pixels por tests/test_tema_navegador.py; aqui, só que as regras continuam na folha."""
@@ -229,18 +229,19 @@ class TemplatesTests(unittest.TestCase):
     def test_nome_longo_cede_lugar_ao_titulo_da_topbar(self):
         """O limite acompanha a largura da janela: em 1366 px só os nomes enormes são cortados. O
         corte não tira as descendentes do nome que cabe, e o nome inteiro continua no title."""
-        estilo = BASE[BASE.index("<style>"):BASE.index("</style>")]
-        self.assertIn(".user-meta { max-width: calc(100vw - 756px); }", estilo)
+        estilo = ESCURO
+        self.assertRegex(estilo, r"\.user-meta\s*\{[^}]*max-width: calc\(100vw - 756px\)")
         self.assertIn(".user-meta strong { margin: 0 -2px -2px; padding: 0 2px 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }", estilo)
         self.assertIn('<strong title="{{ current_user.nome }}">{{ current_user.nome }}</strong>', BASE)
         # Vale nos dois temas: não fica na folha clara.
         self.assertNotIn(".user-meta strong", FOLHA)
 
-    def test_cabecalho_preserva_sino_e_perfil_sem_controle_de_tema(self):
+    def test_cabecalho_encaminha_para_o_seletor_de_tema_e_preserva_sino_e_perfil(self):
         direita = BASE[BASE.index('<div class="topbar-right">'):BASE.index('<main class="page"')]
         self.assertNotIn('id="themeToggle"', BASE)
         self.assertNotIn("theme-toggle", BASE)
         self.assertNotIn('data-theme-preference=', direita)
+        self.assertIn("#tema-preferencia", direita)
         self.assertIn('id="bellBtn"', direita)
         self.assertIn('class="user-chip"', direita)
 
@@ -266,11 +267,10 @@ class PaletaDosGraficosTests(unittest.TestCase):
         self.assertIn("NEXO.definirPaleta(document.documentElement.getAttribute('data-theme'));", BASE)
         self.assertIn("NEXO.tema = tema === 'light' ? 'light' : 'dark';", BASE)
 
-    def test_valores_do_tema_escuro_continuam_os_mesmos(self):
-        """Os valores fixos de antes, agora nas chaves da paleta: o gráfico escuro não muda."""
-        for valor in ("purple: '#a855f7'", "purpleSoft: '#7c3aed'", "lilac: '#c4a0fb'", "green: '#22c55e'", "amber: '#f59e0b'",
-                      "red: '#ef4444'", "info: '#38bdf8'", "grid: 'rgba(255,255,255,0.07)'", "axis: 'rgba(255,255,255,0.12)'",
-                      "text: '#aaa6c8'", "textStrong: '#ece9f8'", "textMax: '#ffffff'", "tooltip: 'rgba(17,13,32,0.96)'",
+    def test_valores_da_paleta_escura_enterprise(self):
+        for valor in ("purple: '#a855f7'", "purpleSoft: '#7c3aed'", "lilac: '#c28aff'", "green: '#4ade80'", "amber: '#f59e0b'",
+                      "red: '#ef4444'", "info: '#38bdf8'", "grid: '#302c3c'", "axis: '#736d88'",
+                      "text: '#b8b2c8'", "textStrong: '#eeebf6'", "textMax: '#ffffff'", "tooltip: '#1b1926'",
                       "tooltipBorder: 'rgba(196,160,251,0.55)'", "spike: 'rgba(196,160,251,0.6)'", "neutral: '#9aa0b7'",
                       "amberText: '#fbbf24'", "amberLine: '#fbbf24'", "amberGuide: 'rgba(251, 191, 36, 0.45)'",
                       "amberSoft: '#fbd07a'", "greenText: '#22c55e'", "markerLine: 'rgba(17,13,32,0.95)'",
@@ -326,7 +326,8 @@ class HtmlServidoTests(DeployTestCase):
     def test_sem_sessao_nada_do_tema_chega_ao_navegador(self):
         login = self._pagina("/auth/login").get_data(as_text=True)
         self.assert_sem_tema(login, "/auth/login")
-        self.assertIn('data-bs-theme="dark" data-theme="dark"', login)
+        self.assertIn('class="auth-identity"', login)
+        self.assertIn('class="auth-panel" data-bs-theme="light"', login)
         for caminho, status in (("/", 200), ("/como-aderir", 200), ("/auth/recuperar-senha", 200), ("/rota-inexistente", 404)):
             self.assert_sem_tema(self._pagina(caminho, status).get_data(as_text=True), caminho)
 

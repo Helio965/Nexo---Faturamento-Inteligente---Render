@@ -96,7 +96,7 @@ _NOME_47 = "Maria Aparecida de Souza Albuquerque Figueiredo"
 _NOME_120 = ("Maria Aparecida de Souza Albuquerque Figueiredo Cavalcanti de Vasconcelos "
              "Bragança e Orleans Pereira da Silva Nogueira Lima")
 # Rótulo do eixo X desenhado em cada paleta (textStrong).
-_EIXO = {"light": "rgb(27, 22, 48)", "dark": "rgb(236, 233, 248)"}
+_EIXO = {"light": "rgb(23, 20, 31)", "dark": "rgb(238, 235, 246)"}
 
 
 def _razao_pixels(a, b):
@@ -226,7 +226,7 @@ class TemaNavegadorTests(NavegadorCase):
         for nome, instante in pinturas:
             self.assertLess(aplicado, instante, nome)
         # A folha clara já vale no fundo do portal.
-        self.assertEqual(pagina.evaluate("getComputedStyle(document.body).backgroundColor"), "rgb(243, 240, 250)")
+        self.assertEqual(pagina.evaluate("getComputedStyle(document.body).backgroundColor"), "rgb(245, 244, 248)")
 
     def test_sem_violacao_de_csp_nem_erro_no_console_nos_tres_modos(self):
         for email, caminhos in ((ADMIN, ("/admin/dashboard", "/admin/empresas", "/admin/suporte", "/admin/configuracoes")),
@@ -347,7 +347,7 @@ class TemaNavegadorTests(NavegadorCase):
                 self.ir(pagina, "/admin/empresas")
                 self.assertEqual(self._estado(pagina), _ESCURO)
 
-    def test_login_continua_escuro_com_theme_light_guardado(self):
+    def test_autenticacao_conserva_composicao_com_tema_claro_guardado(self):
         pagina = self.abrir(1366, 768)
         pagina.goto(self.base + "/auth/login", wait_until="load")
         pagina.evaluate("localStorage.setItem('theme', 'light')")
@@ -359,17 +359,18 @@ class TemaNavegadorTests(NavegadorCase):
                 self.assertNotEqual(pagina.evaluate("document.documentElement.getAttribute('data-theme')"), "light")
                 self.assertEqual(pagina.locator("#themeToggle").count(), 0)
                 self.assertEqual(pagina.locator('link[href*="nexo-tema-claro"]').count(), 0)
-                self.assertEqual(pagina.evaluate("getComputedStyle(document.body).backgroundColor"), "rgb(8, 8, 13)")
+                self.assertTrue(pagina.locator(".auth-identity").is_visible())
+                self.assertEqual(pagina.locator(".auth-panel").get_attribute("data-bs-theme"), "light")
                 self.assertEqual(pagina.evaluate("localStorage.getItem('theme')"), "light")
         self.erros_js = [e for e in self.erros_js if "404" not in e]
-        # Depois de sair, a preferência continua guardada e o login continua escuro.
+        # A saída mantém a preferência do portal e a composição de autenticação.
         pagina = self._sessao(CLIENTE, tema="light")
         self.ir(pagina, "/cliente/historico")
         self.assertEqual(self._estado(pagina), _CLARO)
         pagina.evaluate("document.querySelector('.nav-logout-form').submit()")
         pagina.wait_for_url("**/auth/login*")
-        self.assertEqual(pagina.evaluate("document.documentElement.getAttribute('data-theme')"), "dark")
-        self.assertEqual(pagina.evaluate("getComputedStyle(document.body).backgroundColor"), "rgb(8, 8, 13)")
+        self.assertNotEqual(pagina.evaluate("document.documentElement.getAttribute('data-theme')"), "light")
+        self.assertEqual(pagina.locator(".auth-panel").get_attribute("data-bs-theme"), "light")
 
     def test_sem_rolagem_horizontal_em_320_px_no_claro(self):
         from models import ChamadoSuporte
@@ -391,7 +392,7 @@ class TemaNavegadorTests(NavegadorCase):
                     self.assertFalse(medida["corte"], medida)
             pagina.context.close()
 
-    def test_topbar_preserva_avatar_e_sino_nos_dois_temas_sem_botao_de_tema(self):
+    def test_topbar_preserva_avatar_sino_e_atalho_de_aparencia(self):
         for tema in ("dark", "light"):
             pagina = self._sessao(ADMIN, tema=tema)
             for largura, altura in ((320, 700), (390, 844), (768, 1024), (1024, 768), (1366, 768)):
@@ -403,7 +404,9 @@ class TemaNavegadorTests(NavegadorCase):
                         self.assertFalse(medida["corte"], medida)
                         self.assertTrue(medida["avatar"], medida)
                         self.assertTrue(pagina.is_visible("#bellBtn"))
-                        self.assertEqual(pagina.locator("#themeToggle").count(), 0)
+                        aparencia = pagina.get_by_role("link", name="Configurar aparência", include_hidden=True)
+                        self.assertEqual(aparencia.is_visible(), largura >= 576)
+                        self.assertTrue(aparencia.get_attribute("href").endswith("#tema-preferencia"))
                 # Força excesso inclusive no desktop, que ganhou espaço sem o botão antigo.
                 pagina.evaluate("(texto) => { document.querySelector('.topbar-title').lastChild.textContent = texto; }", _TITULO_LONGO * 3)
                 with self.subTest(largura=largura, titulo="longo"):
@@ -435,9 +438,21 @@ class TemaNavegadorTests(NavegadorCase):
         # Tabela que rola: a máscara do escuro apagaria o texto da última coluna.
         pagina = self._sessao(CLIENTE, tema="light", largura=390, altura=844)
         self.ir(pagina, "/cliente/dashboard")
-        mascaras = pagina.evaluate("[...document.querySelectorAll('.table-responsive-x.rola-mais')].map(t => getComputedStyle(t).maskImage)")
-        self.assertTrue(mascaras, "nenhuma tabela rolando em 390 px: o cenário mudou")
-        self.assertEqual(set(mascaras), {"none"})
+        # O painel também pode converter tabelas largas em fichas. Uma tabela
+        # ligeiramente maior que o contêiner exercita a rolagem local.
+        pagina.evaluate("""() => {
+            const caixa = document.createElement('div');
+            caixa.id = 'tabelaContraste';
+            caixa.className = 'table-responsive-x';
+            caixa.innerHTML = '<table class="nexo-table"><thead><tr><th>Coluna</th></tr></thead>'
+                + '<tbody><tr><td>Valor da amostra</td></tr></tbody></table>';
+            document.querySelector('main.page').append(caixa);
+            caixa.querySelector('table').style.minWidth = Math.ceil(caixa.clientWidth * 1.2) + 'px';
+            NEXO.ajustarLayout();
+        }""")
+        tabela = pagina.locator("#tabelaContraste.rola-mais")
+        self.assertEqual(tabela.count(), 1)
+        self.assertEqual(tabela.evaluate("t => getComputedStyle(t).maskImage"), "none")
 
     def test_borda_de_campo_e_foco_passam_3_para_1(self):
         pagina = self._sessao(ADMIN, tema="light")
@@ -490,7 +505,7 @@ class TemaNavegadorTests(NavegadorCase):
         fundo = pagina.evaluate("getComputedStyle(document.getElementById('sidebar')).backgroundColor")
         canais = [float(v) for v in fundo[fundo.index("(") + 1:-1].split(",")]
         self.assertLess(max(canais[:3]), 60, fundo)
-        self.assertGreaterEqual(canais[3], 0.95, fundo)
+        self.assertGreaterEqual((canais + [1])[3], 0.95, fundo)
 
     def _foco_por_lado(self, pagina, seletor):
         """Maior razão entre o mesmo pixel com e sem foco, nos 7 px além de cada lado do elemento.
@@ -598,7 +613,7 @@ class TemaNavegadorTests(NavegadorCase):
         self._esperar(pagina, "document.documentElement.dataset.theme === 'light'")
         self.assertTrue(pagina.evaluate("window.__mesmaPagina === true"))
         self.assertEqual(pagina.evaluate("NEXO.tema"), "dark")
-        self.assertEqual(pagina.evaluate("getComputedStyle(document.getElementById('chartCliente')).backgroundColor"), "rgb(20, 15, 39)")
+        self.assertEqual(pagina.evaluate("getComputedStyle(document.getElementById('chartCliente')).backgroundColor"), "rgb(21, 19, 30)")
         pagina.emulate_media(color_scheme="dark")
         self._esperar(pagina, "document.documentElement.dataset.theme === 'dark'")
         self.assertEqual(pagina.evaluate("getComputedStyle(document.getElementById('chartCliente')).backgroundColor"), "rgba(0, 0, 0, 0)")
@@ -699,13 +714,11 @@ class TemaNavegadorTests(NavegadorCase):
                 repouso, hover = self._repouso_e_hover(pagina, seletor)
                 self.assertEqual((repouso["cor"], repouso["fundo"]), ("rgb(91, 33, 182)", "rgb(243, 237, 254)"))
                 self.assertEqual((hover["cor"], hover["borda"]), ("rgb(255, 255, 255)", "rgba(0, 0, 0, 0)"))
-                self.assertEqual(hover["imagem"], "linear-gradient(135deg, rgb(91, 33, 182) 0%, rgb(126, 34, 206) 100%)")
-                # Texto branco passa AA nas duas pontas do degradê.
-                for parada in ((91, 33, 182), (126, 34, 206)):
-                    self.assertGreaterEqual(_razao_pixels((255, 255, 255), parada), 4.5)
+                self.assertEqual((hover["imagem"], hover["fundo"]), ("none", "rgb(109, 40, 217)"))
+                self.assertGreaterEqual(_razao_pixels((255, 255, 255), (109, 40, 217)), 4.5)
         repouso, hover = self._repouso_e_hover(pagina, "#testeUsada")
-        self.assertEqual((repouso["cor"], repouso["fundo"]), ("rgb(95, 90, 120)", "rgba(0, 0, 0, 0)"))
-        self.assertEqual((hover["cor"], hover["fundo"]), ("rgb(27, 22, 48)", "rgb(240, 236, 249)"))
+        self.assertEqual((repouso["cor"], repouso["fundo"]), ("rgb(102, 98, 122)", "rgba(0, 0, 0, 0)"))
+        self.assertEqual((hover["cor"], hover["fundo"]), ("rgb(23, 20, 31)", "rgb(240, 236, 249)"))
 
     def test_item_nao_lido_do_sino_muda_no_hover_e_no_foco(self):
         from models import Notificacao

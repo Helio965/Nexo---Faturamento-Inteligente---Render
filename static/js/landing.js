@@ -137,10 +137,9 @@
      #demo-chart-evolucao   linha multissérie (5 meses de compras x vendas)
      #demo-chart-top        barra horizontal (top produtos do período)
 
-   Tema espelha o design system NEXO (dark + paleta Hélio):
+   Tema segue os tokens públicos Enterprise UI V2:
      - fundo transparente
      - tipografia Inter
-     - paleta: roxo #a855f7, âmbar #f59e0b, info #38bdf8
      - tooltips dark com borda roxa
 
    Dados são FICTÍCIOS (loja de tintas demonstrativa "Tintas Almeida").
@@ -169,18 +168,18 @@
     } catch (error) { fallback(); }
   }
 
-  /* ---- Paleta NEXO (mesma do nexo.css) ---- */
+  var tokens = getComputedStyle(document.documentElement);
+  function cor(token) { return tokens.getPropertyValue(token).trim(); }
+
   var NEXO = {
-    purple:   '#a855f7',
-    purpleD:  '#7c3aed',
-    green:    '#22c55e',
-    amber:    '#f59e0b',
-    info:     '#38bdf8',
-    text:     '#e8e9f0',
-    textMut:  '#9aa0b7',
-    textDim:  '#6a7088',
-    grid:     'rgba(255,255,255,0.06)',
-    surface:  '#181824'
+    purple: cor('--nexo-accent'),
+    purchases: cor('--nexo-text-2'),
+    amber: cor('--nexo-warning'),
+    info: cor('--nexo-info'),
+    text: cor('--nexo-text'),
+    textMut: cor('--nexo-text-2'),
+    grid: cor('--nexo-border'),
+    surface: cor('--nexo-surface-2')
   };
 
   /* ---- Layout base reaproveitado pelos 3 gráficos ---- */
@@ -276,7 +275,7 @@
 
   /* ============================================================
      2) demo-chart-evolucao — linha multissérie de 5 meses
-        Compras (azul) vs Faturamento (roxo)
+        Compras (losango) vs Faturamento (círculo)
      ============================================================ */
   (function () {
     var el = document.getElementById('demo-chart-evolucao');
@@ -290,8 +289,8 @@
         type: 'scatter', mode: 'lines+markers',
         name: 'Compras',
         x: meses, y: compras,
-        line: { color: NEXO.info, width: 2.5 },
-        marker: { color: NEXO.info, size: 7, line: { color: '#0c0c14', width: 2 } },
+        line: { color: NEXO.purchases, width: 2.5 },
+        marker: { color: NEXO.purchases, symbol: 'diamond', size: 8 },
         hovertemplate: '<b>%{x}</b><br>Compras: R$ %{y:,.0f}<extra></extra>'
       },
       {
@@ -299,7 +298,7 @@
         name: 'Vendas',
         x: meses, y: vendas,
         line: { color: NEXO.purple, width: 2.5 },
-        marker: { color: NEXO.purple, size: 7, line: { color: '#0c0c14', width: 2 } },
+        marker: { color: NEXO.purple, symbol: 'circle', size: 8 },
         hovertemplate: '<b>%{x}</b><br>Vendas: R$ %{y:,.0f}<extra></extra>'
       }
     ], baseLayout({
