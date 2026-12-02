@@ -185,6 +185,21 @@ class TopbarNavegadorTests(NavegadorCase):
                         self._assert_pixels_protegidos(pagina)
             pagina.context.close()
 
+    def test_gaveta_aberta_pelo_teclado_mantem_item_focado_visivel(self):
+        pagina = self._sessao(ADMIN, largura=320, altura=568)
+        self.ir(pagina, "/admin/configuracoes")
+        pagina.focus("#navToggle")
+        pagina.keyboard.press("Enter")
+        pagina.wait_for_function("""() => {
+            const ativo = document.querySelector('.sidebar-nav .nav-item.active');
+            const menu = ativo.closest('nav').getBoundingClientRect();
+            const item = ativo.getBoundingClientRect();
+            return document.activeElement === ativo && item.top >= menu.top && item.bottom <= menu.bottom + 1;
+        }""")
+        pagina.keyboard.press("Escape")
+        self.assertEqual(pagina.locator("#navToggle").get_attribute("aria-expanded"), "false")
+        self.assertTrue(pagina.locator("#navToggle").evaluate("(e) => document.activeElement === e"))
+
     def test_fallback_sem_backdrop_filter_e_transparencia_reduzida(self):
         for sem_filtro in (True, False):
             for tema in ("dark", "light"):

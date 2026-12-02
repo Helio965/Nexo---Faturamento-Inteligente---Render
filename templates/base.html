@@ -368,7 +368,11 @@
           }
           if (aberta && sidebar && gaveta && gaveta.matches) {
             var alvo = sidebar.querySelector('.nav-item.active') || sidebar.querySelector('a[href]');
-            if (alvo) window.setTimeout(function () { alvo.focus({ preventScroll: true }); }, 0);
+            if (alvo) window.setTimeout(function () {
+              if (!shell.classList.contains('nav-open')) return;
+              alvo.focus({ preventScroll: true });
+              alvo.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            }, 0);
           } else if (!aberta && devolverFoco && toggle) {
             toggle.focus();
           }

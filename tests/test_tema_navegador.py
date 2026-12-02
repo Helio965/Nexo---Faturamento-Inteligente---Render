@@ -404,7 +404,7 @@ class TemaNavegadorTests(NavegadorCase):
                         self.assertFalse(medida["corte"], medida)
                         self.assertTrue(medida["avatar"], medida)
                         self.assertTrue(pagina.is_visible("#bellBtn"))
-                        aparencia = pagina.get_by_role("link", name="Configurar aparência")
+                        aparencia = pagina.get_by_role("link", name="Configurar aparência", include_hidden=True)
                         self.assertEqual(aparencia.is_visible(), largura >= 576)
                         self.assertTrue(aparencia.get_attribute("href").endswith("#tema-preferencia"))
                 # Força excesso inclusive no desktop, que ganhou espaço sem o botão antigo.
