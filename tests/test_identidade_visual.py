@@ -54,8 +54,9 @@ class _Assinatura(HTMLParser):
 
 
 def _trecho(html, inicio, fim):
-    pedaco = html.split(inicio, 1)[1]
-    return inicio + pedaco.split(fim, 1)[0]
+    posicao_inicio = html.index(inicio)
+    posicao_fim = html.index(fim, posicao_inicio + len(inicio))
+    return html[posicao_inicio:posicao_fim]
 
 
 class IdentidadeVisualArquivosTests(unittest.TestCase):
@@ -178,7 +179,7 @@ class IdentidadeVisualHTTPTests(DeployTestCase):
             for caminho in caminhos:
                 with self.subTest(caminho=caminho):
                     html = self.pagina(caminho)
-                    self.assert_assinatura(_trecho(html, '<div class="sidebar-brand">', '<nav class="sidebar-nav">'),
+                    self.assert_assinatura(_trecho(html, '<div class="sidebar-brand">', '<nav class="sidebar-nav"'),
                                            CUBO_SEM_BRILHO)
 
 
@@ -259,7 +260,7 @@ class IdentidadeVisualBrowserTests(DeployTestCase):
         self.assertLessEqual(medida["estouro"], 0, medida)
 
     def test_landing_cabecalho_e_rodape_do_celular_ao_desktop(self):
-        for largura, altura in ((1440, 40), (1024, 40), (768, 40), (375, 34), (320, 34)):
+        for largura, altura in ((1920, 56), (1440, 56), (1024, 40), (768, 40), (390, 34), (375, 34), (320, 34)):
             pagina = self.abrir("/", largura)
             for seletor in (".nexo-header .brand-symbol", ".nexo-footer .brand-symbol"):
                 with self.subTest(largura=largura, seletor=seletor):
