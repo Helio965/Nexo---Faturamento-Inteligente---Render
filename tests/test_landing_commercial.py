@@ -161,8 +161,8 @@ class LandingCommercialHTTPTests(DeployTestCase):
     def test_redesign_preserves_section_sequence_and_moves_summary_after_process(self):
         html, dom = self.landing()
         sections = [attrs.get("id") for tag, attrs in dom.elements if tag == "section" and attrs.get("id")]
-        self.assertEqual(sections, ["inicio", "problema", "como-funciona", "avaliacoes",
-                                    "indicadores", "demonstracao", "metodo", "planos"])
+        self.assertEqual(sections, ["inicio", "demonstracao", "problema", "como-funciona",
+                                    "avaliacoes", "indicadores", "metodo", "planos"])
         hero = html.split('id="inicio"', 1)[1].split("</section>", 1)[0]
         for identifier in ("hero-chart", "demo-chart-evolucao", "demo-chart-top"):
             self.assertNotIn(identifier, hero)
@@ -178,6 +178,7 @@ class LandingCommercialHTTPTests(DeployTestCase):
         self.assertNotIn('id="hero-chart"', demo)
         self.assertIn('id="demo-chart-evolucao"', demo)
         self.assertIn('id="demo-chart-top"', demo)
+        self.assertLess(demo.index('class="dashboard-demo"'), demo.index("<video"))
         indicators = html.split('id="indicadores"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(indicators.count('class="kpi-row"'), 7)
         method = html.split('id="metodo"', 1)[1].split("</section>", 1)[0]

@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/nexo-tokens.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}" />
   <link href="{{ url_for('static', filename='css/nexo-selecao.css') }}" rel="stylesheet">
   <script id="nexo-plotly" async src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8" integrity="sha384-cCVCZkAjYNxaYKbM8lsArLznDF/SvMFr1jcZrvOpSTCa0W40ZAdLzHCEulnUa5i7" crossorigin="anonymous"></script>
@@ -46,7 +47,6 @@
   <div class="bg-ornament" aria-hidden="true"></div>
   <div class="container position-relative">
     <div class="hero-copy">
-      <span class="section-tag">Inteligência para a sua loja</span>
       <h1 id="hero-title">Decisões mais claras para <span class="accent">fazer sua loja crescer.</span></h1>
       <p class="lead">O NEXO interpreta seus relatórios de compras e vendas e entrega os indicadores essenciais. Entenda os números, identifique oportunidades e planeje a reposição com mais segurança.</p>
       <p class="hero-audience">Para lojas de tintas, materiais de pintura e pequenos comércios de construção e reforma.</p>
@@ -56,6 +56,158 @@
       </div>
       <p class="hero-note">Mais clareza para decidir, no seu ritmo. Os resultados dependem da realidade e das decisões de cada empresa.</p>
     </div>
+  </div>
+</section>
+
+<section id="demonstracao" aria-labelledby="demo-title">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 id="demo-title" class="section-title">Veja o NEXO em ação</h2>
+      <p class="section-subtitle mx-auto text-center">Explore uma demonstração dos indicadores, gráficos e do Parecer Estratégico do Sistema. Os valores apresentados são ilustrativos.</p>
+    </div>
+    <div class="dashboard-demo">
+      <div class="demo-window-bar" aria-hidden="true">
+        <svg class="inline-icon" viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>
+        Portal NEXO · Visão geral
+      </div>
+      <div class="demo-window-content">
+        <div class="demo-head">
+          <div class="demo-head-title">
+            <h3>Visão geral · Painel demonstrativo</h3>
+            <p>Exemplo de análise mensal · Valores ilustrativos</p>
+          </div>
+          <span class="badge-published">
+            <span class="dot"></span>
+            Demonstração
+          </span>
+        </div>
+
+        <div class="demo-kpi-grid">
+          <div class="demo-kpi purple">
+            <div class="label">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              Faturamento total
+            </div>
+            <div class="value">R$ 142.800</div>
+            <div class="sub">Resultado consolidado da análise</div>
+          </div>
+          <div class="demo-kpi cyan">
+            <div class="label">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11H1l8-8 8 8h-8v8H9z"></path></svg>
+              Total comprado
+            </div>
+            <div class="value">R$ 156.300</div>
+            <div class="sub">Baseado no relatório de compras enviado</div>
+          </div>
+          <div class="demo-kpi amber">
+            <div class="label">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              Indicador de Pressão de Estoque
+            </div>
+            <div class="value">R$ 13.500</div>
+            <div class="sub">Estimativa · não representa lucro real</div>
+          </div>
+        </div>
+
+        <div class="demo-charts">
+          <div class="demo-chart-card">
+            <h3>Evolução do Faturamento × Compras</h3>
+            <div class="sub">Últimos 5 meses · em R$</div>
+            <div id="demo-chart-evolucao" aria-hidden="true"></div>
+            <p class="chart-fallback commercial-note" data-chart-fallback-for="demo-chart-evolucao">Os dados da demonstração também estão disponíveis na descrição abaixo.</p>
+            <details class="chart-summary">
+              <summary>Consultar dados de faturamento e compras</summary>
+              <div class="table-responsive">
+                <table>
+                  <caption>Valores ilustrativos em reais</caption>
+                  <thead><tr><th scope="col">Mês</th><th scope="col">Compras</th><th scope="col">Faturamento</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Dez/25</th><td>138.400</td><td>132.100</td></tr>
+                    <tr><th scope="row">Jan/26</th><td>124.900</td><td>119.800</td></tr>
+                    <tr><th scope="row">Fev/26</th><td>149.600</td><td>138.200</td></tr>
+                    <tr><th scope="row">Mar/26</th><td>152.300</td><td>141.600</td></tr>
+                    <tr><th scope="row">Abr/26</th><td>156.300</td><td>142.800</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+          <div class="demo-chart-card">
+            <h3>Produtos de destaque da análise</h3>
+            <div class="sub">Período analisado · faturamento em R$</div>
+            <div id="demo-chart-top" aria-hidden="true"></div>
+            <p class="chart-fallback commercial-note" data-chart-fallback-for="demo-chart-top">Os dados da demonstração também estão disponíveis na descrição abaixo.</p>
+            <details class="chart-summary">
+              <summary>Consultar faturamento dos produtos demonstrativos</summary>
+              <div class="table-responsive">
+                <table>
+                  <caption>Valores ilustrativos em reais</caption>
+                  <thead><tr><th scope="col">Produto</th><th scope="col">Faturamento</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Massa Corrida Premium PVA 18L</th><td>28.450</td></tr>
+                    <tr><th scope="row">Tinta Acrílica Fosca 18L</th><td>24.800</td></tr>
+                    <tr><th scope="row">Esmalte Sintético Brilhante 3,6L</th><td>19.200</td></tr>
+                    <tr><th scope="row">Tinta Látex Branca 18L</th><td>16.500</td></tr>
+                    <tr><th scope="row">Selador Acrílico 18L</th><td>12.700</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <figure class="motion-demo" aria-labelledby="motion-demo-title">
+      <div class="motion-demo-intro">
+        <h3 id="motion-demo-title">Conheça o NEXO em movimento</h3>
+        <p>Descubra como dados comerciais se transformam em indicadores e decisões estratégicas.</p>
+      </div>
+      <!-- Player v3: reprodução e som controlados por static/js/landing-video.js.
+           Sem "autoplay" (o script inicia o play() mudo) e sem "controls". -->
+      <div class="motion-demo-frame" id="nexo-demo-frame" data-player-version="3">
+        <video
+          id="nexo-demo-video"
+          class="motion-demo-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          disablepictureinpicture
+          disableremoteplayback
+          width="1920"
+          height="1080"
+          poster="{{ url_for('static', filename='video/nexo_demo_poster.jpg') }}"
+          aria-label="Vídeo demonstrativo do NEXO Faturamento Inteligente"
+          aria-describedby="motion-demo-caption"
+        >
+          <source src="{{ url_for('static', filename='video/nexo_demo_motion.mp4') }}" type="video/mp4" />
+          Seu navegador não suporta reprodução de vídeo HTML5.
+        </video>
+        <button class="motion-demo-sound-enable" id="nexo-demo-sound-enable" type="button" data-action="sound" hidden>
+          <svg class="motion-demo-icon-sound" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+          <svg class="motion-demo-icon-play" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+          <span data-label>Ativar som da demonstração</span>
+        </button>
+        <button class="motion-demo-toggle motion-demo-pause" id="nexo-demo-pause" type="button" aria-label="Pausar demonstração" hidden>Pausar</button>
+        <button class="motion-demo-toggle motion-demo-mute" id="nexo-demo-mute" type="button" aria-label="Silenciar demonstração" hidden>Silenciar</button>
+        <button class="motion-demo-fullscreen" id="nexo-demo-fullscreen" type="button" aria-label="Expandir vídeo" title="Expandir vídeo" hidden>
+          <svg class="motion-demo-icon-expand" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>
+          <svg class="motion-demo-icon-collapse" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>
+        </button>
+        <div class="motion-demo-error" id="nexo-demo-error" role="status" hidden>
+          <p>Não foi possível carregar o vídeo de demonstração.</p>
+          <button class="motion-demo-retry" id="nexo-demo-retry" type="button">Tentar novamente</button>
+        </div>
+      </div>
+      <figcaption id="motion-demo-caption" class="motion-demo-caption">
+        <span>Valores ilustrativos. Use os controles do vídeo para pausar ou ajustar o som.</span>
+      </figcaption>
+      <details class="video-description">
+        <summary>Descrição da demonstração</summary>
+        <p>O vídeo apresenta a marca NEXO e um exemplo de como relatórios comerciais se transformam em indicadores e gráficos. O painel compara faturamento e compras, destaca produtos e apresenta uma leitura estratégica para apoiar decisões. Os dados exibidos são ilustrativos.</p>
+      </details>
+    </figure>
   </div>
 </section>
 
@@ -199,152 +351,6 @@
       <div class="kpi-row"><span class="kpi-index" aria-hidden="true">07</span><span class="kpi-name">Curva ABC dos produtos</span><span class="kpi-source">Faturamento</span></div>
     </div>
     <p class="indicator-note" id="stock-estimate-note">O Indicador de Pressão de Estoque é a diferença entre total comprado e faturamento do período. É uma estimativa de descasamento, não uma medição de estoque físico, lucro ou margem. O saldo por produto depende de informações de produto e quantidade nas compras.</p>
-  </div>
-</section>
-<section id="demonstracao" aria-labelledby="demo-title">
-  <div class="container">
-    <div class="text-center mb-5">
-      <span class="section-tag">Conheça o portal</span>
-      <h2 id="demo-title" class="section-title">Seja um cliente NEXO e <span class="accent">tenha acesso ao portal.</span></h2>
-      <p class="section-subtitle mx-auto text-center">Explore uma demonstração dos indicadores, gráficos e do Parecer Estratégico do Sistema. Os valores apresentados são ilustrativos.</p>
-    </div>
-    <figure class="motion-demo" aria-labelledby="motion-demo-title">
-      <div class="motion-demo-intro">
-        <h3 id="motion-demo-title">Conheça o NEXO em movimento</h3>
-        <p>Descubra como dados comerciais se transformam em indicadores e decisões estratégicas.</p>
-      </div>
-      <!-- Player v3: reprodução e som controlados por static/js/landing-video.js.
-           Sem "autoplay" (o script inicia o play() mudo) e sem "controls". -->
-      <div class="motion-demo-frame" id="nexo-demo-frame" data-player-version="3">
-        <video
-          id="nexo-demo-video"
-          class="motion-demo-video"
-          muted
-          loop
-          playsinline
-          preload="none"
-          disablepictureinpicture
-          disableremoteplayback
-          width="1920"
-          height="1080"
-          poster="{{ url_for('static', filename='video/nexo_demo_poster.jpg') }}"
-          aria-label="Vídeo demonstrativo do NEXO Faturamento Inteligente"
-          aria-describedby="motion-demo-caption"
-        >
-          <source src="{{ url_for('static', filename='video/nexo_demo_motion.mp4') }}" type="video/mp4" />
-          Seu navegador não suporta reprodução de vídeo HTML5.
-        </video>
-        <button class="motion-demo-sound-enable" id="nexo-demo-sound-enable" type="button" data-action="sound" hidden>
-          <svg class="motion-demo-icon-sound" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-          <svg class="motion-demo-icon-play" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
-          <span data-label>Ativar som da demonstração</span>
-        </button>
-        <button class="motion-demo-toggle motion-demo-pause" id="nexo-demo-pause" type="button" aria-label="Pausar demonstração" hidden>Pausar</button>
-        <button class="motion-demo-toggle motion-demo-mute" id="nexo-demo-mute" type="button" aria-label="Silenciar demonstração" hidden>Silenciar</button>
-        <button class="motion-demo-fullscreen" id="nexo-demo-fullscreen" type="button" aria-label="Expandir vídeo" title="Expandir vídeo" hidden>
-          <svg class="motion-demo-icon-expand" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>
-          <svg class="motion-demo-icon-collapse" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>
-        </button>
-        <div class="motion-demo-error" id="nexo-demo-error" role="status" hidden>
-          <p>Não foi possível carregar o vídeo de demonstração.</p>
-          <button class="motion-demo-retry" id="nexo-demo-retry" type="button">Tentar novamente</button>
-        </div>
-      </div>
-      <figcaption id="motion-demo-caption" class="motion-demo-caption">
-        <span>Valores ilustrativos. Use os controles do vídeo para pausar ou ajustar o som.</span>
-      </figcaption>
-      <details class="video-description">
-        <summary>Descrição da demonstração</summary>
-        <p>O vídeo apresenta a marca NEXO e um exemplo de como relatórios comerciais se transformam em indicadores e gráficos. O painel compara faturamento e compras, destaca produtos e apresenta uma leitura estratégica para apoiar decisões. Os dados exibidos são ilustrativos.</p>
-      </details>
-    </figure>
-
-    <div class="dashboard-demo">
-      <div class="demo-head">
-        <div class="demo-head-title">
-          <h3>Visão geral · Painel demonstrativo</h3>
-          <p>Exemplo de análise mensal · Valores ilustrativos</p>
-        </div>
-        <span class="badge-published">
-          <span class="dot"></span>
-          Demonstração
-        </span>
-      </div>
-
-      <div class="demo-kpi-grid">
-        <div class="demo-kpi purple">
-          <div class="label">
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-            Faturamento total
-          </div>
-          <div class="value">R$ 142.800</div>
-          <div class="sub">Resultado consolidado da análise</div>
-        </div>
-        <div class="demo-kpi cyan">
-          <div class="label">
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11H1l8-8 8 8h-8v8H9z"></path></svg>
-            Total comprado
-          </div>
-          <div class="value">R$ 156.300</div>
-          <div class="sub">Baseado no relatório de compras enviado</div>
-        </div>
-        <div class="demo-kpi amber">
-          <div class="label">
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-            Indicador de Pressão de Estoque
-          </div>
-          <div class="value">R$ 13.500</div>
-          <div class="sub">Estimativa · não representa lucro real</div>
-        </div>
-      </div>
-
-      <div class="demo-charts">
-        <div class="demo-chart-card">
-          <h3>Evolução do Faturamento × Compras</h3>
-          <div class="sub">Últimos 5 meses · em R$</div>
-          <div id="demo-chart-evolucao" aria-hidden="true"></div>
-          <p class="chart-fallback commercial-note" data-chart-fallback-for="demo-chart-evolucao">Os dados da demonstração também estão disponíveis na descrição abaixo.</p>
-          <details class="chart-summary">
-            <summary>Consultar dados de faturamento e compras</summary>
-            <div class="table-responsive">
-              <table>
-                <caption>Valores ilustrativos em reais</caption>
-                <thead><tr><th scope="col">Mês</th><th scope="col">Compras</th><th scope="col">Faturamento</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Dez/25</th><td>138.400</td><td>132.100</td></tr>
-                  <tr><th scope="row">Jan/26</th><td>124.900</td><td>119.800</td></tr>
-                  <tr><th scope="row">Fev/26</th><td>149.600</td><td>138.200</td></tr>
-                  <tr><th scope="row">Mar/26</th><td>152.300</td><td>141.600</td></tr>
-                  <tr><th scope="row">Abr/26</th><td>156.300</td><td>142.800</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
-        </div>
-        <div class="demo-chart-card">
-          <h3>Produtos de destaque da análise</h3>
-          <div class="sub">Período analisado · faturamento em R$</div>
-          <div id="demo-chart-top" aria-hidden="true"></div>
-          <p class="chart-fallback commercial-note" data-chart-fallback-for="demo-chart-top">Os dados da demonstração também estão disponíveis na descrição abaixo.</p>
-          <details class="chart-summary">
-            <summary>Consultar faturamento dos produtos demonstrativos</summary>
-            <div class="table-responsive">
-              <table>
-                <caption>Valores ilustrativos em reais</caption>
-                <thead><tr><th scope="col">Produto</th><th scope="col">Faturamento</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Massa Corrida Premium PVA 18L</th><td>28.450</td></tr>
-                  <tr><th scope="row">Tinta Acrílica Fosca 18L</th><td>24.800</td></tr>
-                  <tr><th scope="row">Esmalte Sintético Brilhante 3,6L</th><td>19.200</td></tr>
-                  <tr><th scope="row">Tinta Látex Branca 18L</th><td>16.500</td></tr>
-                  <tr><th scope="row">Selador Acrílico 18L</th><td>12.700</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 

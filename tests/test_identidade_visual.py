@@ -129,7 +129,7 @@ class IdentidadeVisualHTTPTests(DeployTestCase):
         self.assertEqual(assinatura.texto.count("Faturamento Inteligente"), 1, assinatura.texto)
 
     def assert_auth(self, html):
-        self.assert_assinatura(_trecho(html, '<div class="auth-brand"', "<h1"), CUBO_BRILHO)
+        self.assert_assinatura(_trecho(html, '<div class="auth-brand"', '<p class="auth-motto"'), CUBO_BRILHO)
 
     def test_arquivos_estaticos_sao_servidos_como_png(self):
         for arquivo in (CUBO_BRILHO, CUBO_SEM_BRILHO):
@@ -270,23 +270,32 @@ class IdentidadeVisualBrowserTests(DeployTestCase):
                     self.assertAlmostEqual(medida["altura"], altura, delta=0.5)
                     self.assertAlmostEqual(medida["largura"], altura * 253 / 279, delta=1)
 
-    def test_telas_de_acesso_mostram_o_cubo_inteiro_dentro_do_cartao(self):
-        for caminho, largura, altura in (("/auth/login", 1440, 104), ("/auth/login", 1024, 104),
-                                         ("/auth/login", 768, 104), ("/auth/login", 375, 88),
-                                         ("/auth/login", 320, 88), ("/auth/recuperar-senha", 1440, 104),
-                                         ("/auth/recuperar-senha", 320, 88), ("/como-aderir", 1024, 104)):
+    def test_telas_de_acesso_mostram_o_cubo_inteiro_no_painel_institucional(self):
+        for caminho, largura in (("/auth/login", 1920), ("/auth/login", 1440),
+                                 ("/auth/login", 1024), ("/auth/login", 768),
+                                 ("/auth/login", 390), ("/auth/login", 320),
+                                 ("/auth/recuperar-senha", 1440), ("/auth/recuperar-senha", 320),
+                                 ("/como-aderir", 1024)):
             with self.subTest(caminho=caminho, largura=largura):
                 pagina = self.abrir(caminho, largura)
                 medida = self.medir(pagina, ".auth-logo img")
                 self.assert_transparente(medida)
-                self.assertAlmostEqual(medida["altura"], altura, delta=0.5)
+                altura_esperada = min(136, max(104, largura * 0.09)) if largura >= 768 else 56
+                self.assertAlmostEqual(medida["altura"], altura_esperada, delta=0.5)
                 cubo = pagina.locator(".auth-logo img").bounding_box()
+                marca = pagina.locator(".auth-identity").bounding_box()
                 cartao = pagina.locator(".auth-card").bounding_box()
-                self.assertGreaterEqual(cubo["x"], cartao["x"])
-                self.assertGreaterEqual(cubo["y"], cartao["y"])
-                self.assertLessEqual(cubo["x"] + cubo["width"], cartao["x"] + cartao["width"])
-                # Centralizado no cartão.
-                self.assertAlmostEqual(cubo["x"] + cubo["width"] / 2, cartao["x"] + cartao["width"] / 2, delta=1)
+                self.assertGreaterEqual(cubo["x"], marca["x"])
+                self.assertGreaterEqual(cubo["y"], marca["y"])
+                self.assertLessEqual(cubo["x"] + cubo["width"], marca["x"] + marca["width"])
+                self.assertLessEqual(cubo["y"] + cubo["height"], marca["y"] + marca["height"])
+                if largura >= 768:
+                    self.assertAlmostEqual(cubo["x"] + cubo["width"] / 2, marca["x"] + marca["width"] / 2, delta=1)
+                    self.assertLess(marca["x"] + marca["width"], cartao["x"])
+                else:
+                    self.assertLess(marca["y"] + marca["height"], cartao["y"])
+                self.assertEqual(pagina.locator(".auth-card").evaluate(
+                    "cartao => getComputedStyle(cartao).backgroundColor"), "rgb(255, 255, 255)")
 
     def test_sidebar_do_admin_e_do_cliente(self):
         for email, caminho, largura in (("admin-test@example.invalid", "/admin/dashboard", 1440),
@@ -297,7 +306,7 @@ class IdentidadeVisualBrowserTests(DeployTestCase):
                 pagina = self.abrir(caminho, largura, email=email)
                 medida = self.medir(pagina, ".sidebar-brand .brand-logo img")
                 self.assert_transparente(medida)
-                self.assertAlmostEqual(medida["altura"], 42, delta=0.5)
+                self.assertAlmostEqual(medida["altura"], 58, delta=0.5)
                 self.assertTrue(pagina.locator(".sidebar-brand .brand-text").is_visible())
                 cubo = pagina.locator(".sidebar-brand .brand-logo img").bounding_box()
                 texto = pagina.locator(".sidebar-brand .brand-text").bounding_box()

@@ -11,14 +11,6 @@
         <p class="sub">Carteira de lojas atendidas pela consultoria NEXO.</p>
     </div>
     <div class="page-head-actions">
-        {% if empresas %}
-        <div class="search-box">
-            <i class="bi bi-search" aria-hidden="true"></i>
-            <input type="search" id="buscaEmpresa" class="form-control" placeholder="Buscar por nome, CNPJ, plano…" autocomplete="off"
-                   aria-label="Buscar empresa por nome, CNPJ, segmento, plano ou e-mail" aria-controls="tabelaEmpresas">
-        </div>
-        <p class="visually-hidden" id="buscaResultado" aria-live="polite"></p>
-        {% endif %}
         <a href="{{ url_for('admin.lixeira') }}" class="btn-ghost">
             <i class="bi bi-trash"></i> Lixeira{% if na_lixeira %} <span class="nexo-badge b-muted">{{ na_lixeira }}</span>{% endif %}
         </a>
@@ -28,6 +20,14 @@
 
 <div class="table-wrap">
     {% if empresas %}
+    <div class="nexo-card-head operacao-busca" role="search" aria-label="Busca na carteira de empresas">
+        <div class="search-box">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" id="buscaEmpresa" class="form-control" placeholder="Buscar por nome, CNPJ, plano…" autocomplete="off"
+                   aria-label="Buscar empresa por nome, CNPJ, segmento, plano ou e-mail" aria-controls="tabelaEmpresas">
+        </div>
+        <p class="visually-hidden" id="buscaResultado" aria-live="polite"></p>
+    </div>
     <div class="table-responsive-x">
         <table class="nexo-table" id="tabelaEmpresas">
             <thead>
@@ -39,7 +39,7 @@
                     <th>Plano</th>
                     <th>Status</th>
                     <th>E-mail de contato</th>
-                    <th class="text-end">Ações</th>
+                    <th class="text-end col-acao">Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -53,7 +53,7 @@
                     <td>{{ m.badge_plano(e.plano_atual.nome_plano if e.plano_atual else '—') }}</td>
                     <td>{{ m.badge_conta(e.status_conta) }}</td>
                     <td class="t-mut t-email">{{ m.email(e.email_contato) }}</td>
-                    <td class="text-end">
+                    <td class="text-end col-acao">
                         {# Nome da empresa no nome acessível de cada botão: as 24 linhas deixam de ter
                            botões "Detalhes"/"Editar" idênticos para quem usa leitor de tela. #}
                         <div class="acoes">

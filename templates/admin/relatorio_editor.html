@@ -22,11 +22,11 @@
 </div>
 
 {# ---------------- Geração automatizada por IA ---------------- #}
-<div class="nexo-card mb-4" style="border-color:rgba(168,85,247,0.32);">
+<div class="nexo-card operacao-chamada mb-4">
     <div class="nexo-card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div>
-            <h2 style="font-size:1.02rem;margin:0 0 4px;"><i class="bi bi-robot text-purple"></i> Gerar devolutiva por Inteligência Artificial</h2>
-            <p class="sub mb-0" style="color:var(--text-muted);font-size:0.88rem;">A IA Nexo redige o <strong>Resumo Executivo</strong> e a <strong>Conclusão Estratégica</strong> a partir dos indicadores e da Curva ABC — sem digitação manual. Você revisa e publica.</p>
+            <h2><i class="bi bi-robot" aria-hidden="true"></i> Gerar devolutiva por Inteligência Artificial</h2>
+            <p>A IA Nexo redige o <strong>Resumo Executivo</strong> e a <strong>Conclusão Estratégica</strong> a partir dos indicadores e da Curva ABC — sem digitação manual. Você revisa e publica.</p>
             {% if rel and rel.gerado_por_ia %}<span class="nexo-badge b-purple mt-2"><i class="bi bi-robot"></i> Conteúdo atual gerado por IA</span>{% endif %}
             {% if rel and rel.rascunho_difere_da_publicacao %}<span class="nexo-badge b-amber mt-2"><i class="bi bi-pencil"></i> Rascunho diferente do texto publicado: o cliente continua vendo a versão publicada</span>{% endif %}
         </div>
@@ -77,7 +77,7 @@
     </div>
 
     {% if rel and rel.gerado_por_ia %}
-    <div class="form-check mb-3" style="color:var(--text-muted);">
+    <div class="form-check operacao-revisao mb-3">
         {# SEC-003/SEC-006: texto gerado por IA só é publicado após revisão humana declarada. #}
         <input class="form-check-input" type="checkbox" id="revisao_confirmada" name="revisao_confirmada" value="1">
         <label class="form-check-label" for="revisao_confirmada">Revisei o texto gerado por IA (resumo e conclusão) e confirmo que os valores e recomendações estão corretos para publicação.</label>

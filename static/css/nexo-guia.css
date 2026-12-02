@@ -30,7 +30,7 @@
   padding: 20px;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius);
-  background: var(--glass);
+  background: var(--nx-surface);
   box-shadow: var(--glass-shine);
 }
 .guia-cms .guia-cms-cabecalho {
@@ -95,8 +95,8 @@
   padding: 14px 16px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background: var(--primary-soft);
-  color: var(--text);
+  background: color-mix(in srgb, var(--nx-primary) 8%, var(--nx-surface));
+  color: var(--nx-text);
   line-height: 1.65;
 }
 .guia-cms .guia-cms-erro,

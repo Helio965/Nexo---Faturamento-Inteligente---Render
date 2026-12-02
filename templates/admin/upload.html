@@ -23,7 +23,7 @@
 </div>
 
 {# ---------------- Resumo da análise ---------------- #}
-<div class="nexo-card mb-4">
+<div class="nexo-card operacao-resumo mb-4">
     <div class="nexo-card-body">
         <div class="row g-3">
             <div class="col-6 col-md-3"><div class="kpi-label">Análise</div><div class="fw-num">#{{ analise.id_analise }}</div></div>
@@ -35,7 +35,7 @@
 </div>
 
 {# ---------------- Uploads VENDAS / COMPRAS (reais) ---------------- #}
-<div class="row g-3 mb-4">
+<div class="row g-3 operacao-relatorios mb-4">
     {% for slot in [
         {'tipo': 'VENDAS', 'titulo': 'Relatório de Vendas', 'desc': 'Giro de vendas por produto', 'up': up_v},
         {'tipo': 'COMPRAS', 'titulo': 'Relatório de Compras', 'desc': 'Posição de compras do período', 'up': up_c}
@@ -74,11 +74,11 @@
 </div>
 
 {# ---------------- Processar ---------------- #}
-<div class="nexo-card mb-4">
+<div class="nexo-card operacao-chamada mb-4">
     <div class="nexo-card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div>
-            <h2 style="font-size:1.02rem;margin:0 0 4px;">Processar análise</h2>
-            <p class="sub mb-0" style="color:var(--text-muted);font-size:0.88rem;">
+            <h2>Processar análise</h2>
+            <p>
                 {% if pode_processar %}
                     Os dois relatórios estão disponíveis. O motor ETL calculará os indicadores.
                 {% else %}

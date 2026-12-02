@@ -3,14 +3,10 @@
 
 {% block content %}
 <div class="auth-card">
-    <div class="auth-brand">
-        <div class="auth-logo"><img src="{{ url_for('static', filename='img/nexo-cubo-brilho.png') }}" alt="" width="253" height="279" decoding="async"></div>
-        <p class="auth-eyebrow">NEXO <span>Faturamento Inteligente</span></p>
-        <div>
-            <h1 class="auth-title">Recuperar senha</h1>
-            <p class="auth-sub">Informe seu e-mail e enviaremos um link seguro de redefinição.</p>
-        </div>
-    </div>
+    <header class="auth-card-head">
+        <h1 class="auth-title">Recuperar senha</h1>
+        <p class="auth-sub">Informe seu e-mail e enviaremos um link seguro de redefinição.</p>
+    </header>
 
     <form method="POST" action="{{ url_for('auth.recuperar_senha') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -34,8 +30,8 @@
         </button>
     </form>
 
-    <p class="auth-aside text-center mt-4 mb-0" style="font-size:0.9rem;color:var(--text-muted);">
-        <a href="{{ url_for('auth.login') }}" style="color:#c4a0fb;font-weight:600;text-decoration:none;"><i class="bi bi-arrow-left"></i> Voltar ao login</a>
+    <p class="auth-aside">
+        <a href="{{ url_for('auth.login') }}"><i class="bi bi-arrow-left"></i> Voltar ao login</a>
     </p>
 </div>
 <p class="auth-tagline">Link válido por 15 minutos, por segurança.</p>

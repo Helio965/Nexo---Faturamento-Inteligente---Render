@@ -24,13 +24,13 @@
     </div>
 </div>
 {% else %}
-<p class="raio-x-meta">
+<p class="raio-x-meta operacao-diag-meta">
     Seu plano: {{ m.badge_plano(assinatura.codigo_plano or '—') }}
     {% if not assinatura.ativa %}· <strong>assinatura não ativa</strong>: os recursos de plano voltam com a regularização.{% endif %}
     {% if assinatura.data_expiracao %}· contrato até {{ assinatura.data_expiracao.strftime('%d/%m/%Y') }}{% endif %}
 </p>
 
-<div class="planos-grade mb-4">
+<div class="planos-grade operacao-planos mb-4">
     {% for linha in linhas %}
     {% set n = linha.nivel %}
     {% set e_atual = atual is not none and atual.codigo == n.codigo %}

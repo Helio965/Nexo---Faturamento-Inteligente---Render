@@ -1,0 +1,32 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --nx-bg: #0d0c14;
+  --nx-deep: #09080e;
+  --nx-surface: #15131e;
+  --nx-surface-raised: #1b1926;
+  --nx-surface-selected: #25222f;
+  --nx-border: #302c3c;
+  --nx-border-strong: #433e52;
+  --nx-field-border: #736d88;
+  --nx-text: #eeebf6;
+  --nx-muted: #b8b2c8;
+  --nx-dim: #a19ab2;
+  --nx-primary: #7c3aed;
+  --nx-primary-hover: #6d28d9;
+  --nx-brand: #a855f7;
+  --nx-accent: #c28aff;
+  --nx-link: #d2b4ff;
+  --nx-focus: #d2b4ff;
+  --nx-radius: 8px;
+  --nx-radius-lg: 12px;
+  --nx-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --nx-display: "Instrument Sans", var(--nx-font);
+  --nx-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}

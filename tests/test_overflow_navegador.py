@@ -162,13 +162,11 @@ _MEDIR = """() => {
         const textos = [...ativo.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim());
         const rg = document.createRange(); rg.selectNodeContents(textos[textos.length - 1]);
         const tb = rg.getBoundingClientRect();
-        const cs = getComputedStyle(ativo, '::after');
+        const cs = getComputedStyle(ativo, '::before');
         const ar = rect(ativo);
-        let folga = null;
-        if (cs.content !== 'none' && parseFloat(cs.width) > 0 && cs.position === 'absolute') {
-            folga = (ar.x1 - (parseFloat(cs.right) || 0) - parseFloat(cs.width)) - tb.right;
-        }
-        sidebar = {folga, fluxo: cs.position !== 'absolute', rotulo: ativo.textContent.trim(), texto_direita: tb.right, item_direita: ar.x1};
+        const fimIndicador = ar.x0 + parseFloat(cs.left) + parseFloat(cs.width);
+        const folga = tb.left - fimIndicador;
+        sidebar = {folga, rotulo: ativo.textContent.trim(), texto_direita: tb.right, item_direita: ar.x1};
     }
     const fora = [];
     for (const el of document.querySelectorAll('main.page *')) {
@@ -567,8 +565,8 @@ class OverflowNavegadorTests(NavegadorCase):
                                  ["Dashboard", "Empresas", "Contratos", "Lixeira", "Análises", "Suporte", "Personalizar Guia", "Configurações"])
             m = self.medir(pagina)
             self.assertEqual(m["sidebar"]["rotulo"], rotulo, m["sidebar"])
-            self.assertTrue(m["sidebar"]["fluxo"], "o indicador deve ser um item do flex, não absoluto")
-            self.assertLessEqual(m["sidebar"]["texto_direita"] + 6 + 12, m["sidebar"]["item_direita"] + 1, m["sidebar"])
+            self.assertGreaterEqual(m["sidebar"]["folga"], 6, m["sidebar"])
+            self.assertLessEqual(m["sidebar"]["texto_direita"] + 6, m["sidebar"]["item_direita"] + 1, m["sidebar"])
             pagina.context.close()
 
     def test_menu_administrativo_com_personalizar_guia(self):

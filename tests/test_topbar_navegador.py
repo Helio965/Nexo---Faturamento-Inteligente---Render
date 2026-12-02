@@ -33,7 +33,7 @@ _GEOMETRIA = """() => {
     const h = document.querySelector('.topbar'), b = h.getBoundingClientRect();
     const rect = e => { const r = e.getBoundingClientRect();
         return {left:r.left, right:r.right, top:r.top, bottom:r.bottom, height:r.height}; };
-    const controles = ['.topbar-title', '#navToggle', '#bellBtn', '.user-chip'].map(s => {
+    const controles = ['.topbar-title', '#navToggle', '.topbar-appearance', '#bellBtn', '.user-chip'].map(s => {
         const e = document.querySelector(s); return {seletor:s, visivel:getComputedStyle(e).display !== 'none', ...rect(e)};
     }).filter(e => e.visivel);
     return {left:b.left, right:b.right, top:b.top, bottom:b.bottom, height:b.height,
@@ -107,10 +107,10 @@ class TopbarNavegadorTests(NavegadorCase):
 
     def _assert_geometria(self, medida, largura):
         self.assertAlmostEqual(medida["top"], 0, delta=0.5, msg=medida)
-        self.assertAlmostEqual(medida["left"], 292 if largura >= 992 else 10, delta=0.5, msg=medida)
-        self.assertAlmostEqual(medida["right"], largura - (14 if largura >= 992 else 10), delta=0.5, msg=medida)
-        self.assertAlmostEqual(medida["height"], 68 if largura >= 992 else 60, delta=0.5, msg=medida)
-        self.assertEqual(medida["raio"], 22 if largura >= 992 else 18, medida)
+        self.assertAlmostEqual(medida["left"], 252 if largura >= 992 else 0, delta=0.5, msg=medida)
+        self.assertAlmostEqual(medida["right"], largura, delta=0.5, msg=medida)
+        self.assertAlmostEqual(medida["height"], 64 if largura >= 992 else 60, delta=0.5, msg=medida)
+        self.assertEqual(medida["raio"], 0, medida)
         self.assertFalse(medida["rolagemX"], medida)
         for c in medida["controles"]:
             self.assertGreaterEqual(c["left"], medida["left"], c)
@@ -200,8 +200,8 @@ class TopbarNavegadorTests(NavegadorCase):
                         self._redimensionar(pagina, largura, altura)
                         pagina.evaluate(_INSERIR_CENA)
                         self._assert_geometria(self._rolar(pagina, 617), largura)
-                        self.assertEqual(pagina.evaluate("getComputedStyle(document.querySelector('.topbar'),'::before').backdropFilter"), "none")
-                        fundo = pagina.evaluate("""() => { const c = getComputedStyle(document.querySelector('.topbar'),'::before');
+                        self.assertEqual(pagina.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter"), "none")
+                        fundo = pagina.evaluate("""() => { const c = getComputedStyle(document.querySelector('.topbar'));
                             return {cor:c.backgroundColor, imagem:c.backgroundImage}; }""")
                         if fundo["imagem"] == "none":
                             self.assertRegex(fundo["cor"], r"^rgb\(", "fallback precisa ter superfície opaca")

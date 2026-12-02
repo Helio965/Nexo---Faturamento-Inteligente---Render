@@ -20,7 +20,7 @@
 {% set prot = raio_x.protegido %}
 {% set saude = raio_x.saude %}
 {% set scanner = raio_x.scanner %}
-<p class="raio-x-meta">
+<p class="raio-x-meta operacao-diag-meta">
     <i class="bi bi-clock" aria-hidden="true"></i> Último Raio-X em {{ m.horario(linha_raio_x.gerado_em) }} ·
     {{ raio_x.arquivos | length }} relatório(s) de vendas
     {%- if raio_x.periodo.inicio %} · de {{ raio_x.periodo.inicio[8:10] }}/{{ raio_x.periodo.inicio[5:7] }}/{{ raio_x.periodo.inicio[0:4] }} a {{ raio_x.periodo.fim[8:10] }}/{{ raio_x.periodo.fim[5:7] }}/{{ raio_x.periodo.fim[0:4] }} ({{ raio_x.periodo.meses }} {{ 'mês' if raio_x.periodo.meses == 1 else 'meses' }}){% endif %}
@@ -51,7 +51,9 @@
             <div class="col-12 col-sm-6 col-xl-3">
                 <div class="kpi-tile"><div class="kpi-top"><span class="kpi-label">Índice de saúde cadastral</span><span class="kpi-icon is-{{ 'green' if (saude.indice or 0) >= 80 else ('amber' if (saude.indice or 0) >= 50 else 'red') }}"><i class="bi bi-heart-pulse" aria-hidden="true"></i></span></div>
                     <div class="kpi-value">{% if saude.indice is not none %}{{ ('%.1f'|format(saude.indice))|replace('.', ',') }}<small> / 100</small>{% else %}—{% endif %}</div>
-                    <div class="kpi-foot">Faturamento auditável</div></div>
+                    <div class="kpi-foot">Faturamento auditável</div>
+                    {% if saude.indice is not none %}<meter class="operacao-saude" min="0" low="50" high="80" max="100" optimum="100" value="{{ saude.indice }}" aria-label="Índice de saúde cadastral"></meter>{% endif %}
+                </div>
             </div>
             <div class="col-12 col-sm-6 col-xl-3">
                 <div class="kpi-tile"><div class="kpi-top"><span class="kpi-label">Faturamento analisado</span><span class="kpi-icon is-info"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span></div>

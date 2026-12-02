@@ -14,11 +14,35 @@
 {% set suspensa = empresa and empresa.status_conta == 'SUSPENSA' %}
 {% set suspensao_contratual = situacao and situacao.contratual and situacao.suspensa %}
 
-<div class="page-head">
-    <div>
+<div class="page-head cliente-abertura">
+    <div class="cliente-identificacao">
         <h1>Olá, {{ current_user.nome }}</h1>
-        <p class="sub">{% if empresa %}{{ empresa.nome_fantasia or empresa.razao_social }}{% else %}Painel do cliente NEXO{% endif %}</p>
+        <div class="cliente-identificacao-meta">
+            {% if empresa %}
+            <p class="sub">{{ empresa.nome_fantasia or empresa.razao_social }}</p>
+            {{ m.badge_plano(empresa.plano_atual.nome_plano if empresa.plano_atual else '—') }}
+            {{ m.badge_conta(empresa.status_conta) }}
+            {% else %}
+            <p class="sub">Painel do cliente NEXO</p>
+            {% endif %}
+        </div>
+        {% if empresa %}
+            {% if empresa.nome_fantasia and empresa.nome_fantasia != empresa.razao_social %}
+            <p class="cliente-identificacao-legal">{{ empresa.razao_social }}</p>
+            {% endif %}
+            <p class="cliente-identificacao-legal">CNPJ <span class="t-mono">{{ m.cnpj(empresa.cnpj) }}</span></p>
+        {% endif %}
     </div>
+    {% if empresa and empresa.status_conta == 'ATIVA' and not suspensao_contratual %}
+    <aside class="cliente-proximo" aria-label="Próximo passo">
+        <span class="cliente-proximo-icone" aria-hidden="true"><i class="bi bi-cloud-arrow-up"></i></span>
+        <div>
+            <strong>Próximo passo: relatórios</strong>
+            <p>Consulte as análises disponíveis para enviar os arquivos de compras e vendas.</p>
+        </div>
+        <a href="{{ url_for('cliente.upload') }}" class="btn-nexo">Enviar relatórios</a>
+    </aside>
+    {% endif %}
 </div>
 
 {# ---------------- Barra de auditoria: origem dos dados ---------------- #}
@@ -56,27 +80,6 @@
 {% endif %}
 
 
-{% if empresa %}
-<div class="nexo-card mb-4">
-    <div class="nexo-card-body">
-        <div class="row g-3 align-items-center">
-            <div class="col-12 col-md-5">
-                <div class="kpi-label">Empresa</div>
-                <div class="fw-bold" style="font-size:1.05rem;">{{ empresa.razao_social }}</div>
-                <div class="t-mono text-dim" style="font-size:0.85rem;">CNPJ {{ m.cnpj(empresa.cnpj) }}</div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="kpi-label">Plano</div>
-                <div>{{ m.badge_plano(empresa.plano_atual.nome_plano if empresa.plano_atual else '—') }}</div>
-            </div>
-            <div class="col-6 col-md-4">
-                <div class="kpi-label">Status da conta</div>
-                <div>{{ m.badge_conta(empresa.status_conta) }}</div>
-            </div>
-        </div>
-    </div>
-</div>
-{% endif %}
 
 {% if not analise %}
 {# ---------------- Sem análise publicada ---------------- #}
@@ -89,6 +92,20 @@
 </div>
 {% else %}
 {% set publicada = analise.relatorio.publicada if analise.relatorio else none %}
+<section class="nexo-card cliente-recente mb-4" aria-labelledby="clienteAnaliseRecente">
+    <div class="nexo-card-body cliente-recente-corpo">
+        <div>
+            <p class="kpi-label mb-1">Relatório estratégico mais recente · {{ m.periodo(analise.periodo_inicio, analise.periodo_fim) }}</p>
+            <h2 id="clienteAnaliseRecente">{{ publicada.titulo if publicada else 'Análise publicada' }}</h2>
+            {% if publicada and publicada.conclusao_estrategica %}
+            <p>{{ publicada.conclusao_estrategica | truncate(320) }}</p>
+            {% else %}
+            <p>Sua devolutiva estratégica está disponível.</p>
+            {% endif %}
+        </div>
+        <a href="{{ url_for('cliente.analise', id_analise=analise.id_analise) }}" class="btn-ghost"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Abrir análise completa</a>
+    </div>
+</section>
 {% if painel %}
 {% set ind = analise.indicador %}
 {% set p = painel %}
@@ -495,34 +512,11 @@
     <div class="nexo-card"><div class="empty-state empty-state-sm"><p class="mb-0">Os dados desta análise não sustentam recomendações específicas além da devolutiva publicada.</p></div></div>
     {% endif %}
 </section>
-{% else %}
-<div class="nexo-card mb-4">
-    <div class="nexo-card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
-        <div>
-            <div class="fw-bold mb-1">{{ publicada.titulo if publicada else 'Análise publicada' }}</div>
-            <p class="sub mb-0" style="color:var(--text-muted);font-size:0.9rem;">Sua devolutiva estratégica está disponível.</p>
-        </div>
-        <a href="{{ url_for('cliente.analise', id_analise=analise.id_analise) }}" class="btn-nexo"><i class="bi bi-file-earmark-text"></i> Abrir análise</a>
-    </div>
-</div>
 {% endif %}
 
-{# ================= 10. Histórico e devolutiva estratégica ================= #}
+{# ---------------- Histórico de análises publicadas ---------------- #}
 <section id="historico-devolutiva" class="painel-secao" aria-labelledby="titulo-historico">
     {{ pm.secao_head('titulo-historico', 'bi-clock-history', 'Histórico e devolutiva estratégica', 'Análises publicadas e liberadas para a sua empresa') }}
-    {% if painel %}
-    <div class="nexo-card mb-3">
-        <div class="nexo-card-head"><div><h3>Relatório estratégico</h3><p class="sub">Última devolutiva publicada</p></div></div>
-        <div class="nexo-card-body">
-            {% if publicada %}
-            {# SEC-003: somente a versão publicada chega ao cliente. #}
-            <div class="fw-bold mb-2">{{ publicada.titulo }}</div>
-            <p class="text-muted-2 painel-texto">{{ (publicada.conclusao_estrategica or '')|truncate(320) }}</p>
-            {% endif %}
-            <a href="{{ url_for('cliente.analise', id_analise=analise.id_analise) }}" class="btn-nexo mt-2"><i class="bi bi-file-earmark-text"></i> Abrir análise completa</a>
-        </div>
-    </div>
-    {% endif %}
     {% if analises and analises|length > 0 %}
     <div class="table-wrap">
         <div class="nexo-card-head">

@@ -10,17 +10,21 @@
 .painel-indice {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 22px;
+    gap: 5px;
+    margin: 0 0 24px;
+    padding: 5px;
+    border: 1px solid var(--nx-border);
+    border-radius: var(--nx-radius-lg);
+    background: var(--nx-surface);
 }
 .painel-indice a {
     display: inline-flex;
     align-items: center;
-    min-height: 34px;
-    padding: 6px 13px;
-    border-radius: 999px;
-    border: 1px solid var(--glass-border);
-    background: var(--glass);
+    min-height: 38px;
+    padding: 6px 12px;
+    border-radius: var(--nx-radius);
+    border: 1px solid transparent;
+    background: transparent;
     color: var(--text-muted);
     font-size: 0.84rem;
     font-weight: 600;
@@ -30,8 +34,7 @@
 .painel-indice a:hover { color: var(--text); border-color: var(--glass-border-2); background: var(--primary-soft); }
 .painel-indice a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 @media (max-width: 575.98px) {
-    .painel-indice { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
-    .painel-indice a { flex: 0 0 auto; }
+    .painel-indice a { min-height: 44px; }
 }
 
 /* ---- Seções verticais ---- */
@@ -88,9 +91,13 @@
 .painel-sinal.is-equilibrio { background: var(--surface-3); color: var(--text-muted); }
 
 /* ---- Resumo executivo (destaque) ---- */
-.resumo-executivo { border: 1px solid var(--glass-border-2); box-shadow: var(--shadow-glass, var(--shadow)); }
+.resumo-executivo {
+    border-inline-start: 3px solid var(--nx-primary);
+    background: var(--nx-surface);
+    box-shadow: none;
+}
 .resumo-bloco + .resumo-bloco { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--divisoria, var(--glass-border)); }
-.resumo-rotulo { display: flex; align-items: center; gap: 8px; font-size: 0.8rem !important; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); margin-bottom: 10px !important; }
+.painel-secao .resumo-rotulo { display: flex; align-items: center; gap: 8px; font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; color: var(--nx-muted); margin: 0 0 10px; }
 .resumo-executivo .rb-body { white-space: pre-line; font-size: 0.97rem; line-height: 1.65; color: var(--text); max-width: 85ch; }
 .resumo-destaques { margin: 0; padding-left: 1.15rem; display: grid; gap: 8px; max-width: 90ch; }
 .resumo-destaques li { font-size: 0.95rem; line-height: 1.55; color: var(--text); }
@@ -184,9 +191,9 @@
 .painel-consulta { margin-top: 4px; }
 .painel-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 22px 4px; }
 .painel-filtro {
-    min-height: 34px;
+    min-height: 40px;
     padding: 5px 13px;
-    border-radius: 999px;
+    border-radius: var(--nx-radius);
     border: 1px solid var(--glass-border);
     background: transparent;
     color: var(--text-muted);
@@ -257,7 +264,7 @@
     padding: 20px;
     border-radius: var(--radius-lg);
     border: 1px solid var(--glass-border-2);
-    background: linear-gradient(160deg, var(--primary-soft), transparent 55%);
+    background: color-mix(in srgb, var(--nx-primary) 5%, var(--nx-surface));
 }
 .recomendacao-lista { display: grid; gap: 14px; }
 .recomendacao-card {
@@ -288,6 +295,7 @@
     .painel-secao { margin-bottom: 32px; }
     .painel-destaque { padding: 14px; }
     .painel-filtros { padding: 12px 16px 4px; }
+    .painel-filtro, .painel-busca input { min-height: 44px; }
     .painel-busca { margin-left: 0; width: 100%; }
     .painel-paginacao { padding: 12px 16px 14px; }
     .painel-ressalvas { padding: 12px 16px 0; }
@@ -300,9 +308,7 @@
 }
 
 /* ---- Tema claro: só onde o token sozinho não dá contraste suficiente ---- */
-html[data-theme="light"] .painel-indice a { background: var(--surface); }
 html[data-theme="light"] .classe-card,
 html[data-theme="light"] .recomendacao-card { background: var(--surface); }
-html[data-theme="light"] .painel-destaque { background: linear-gradient(160deg, var(--lilas-opaco, var(--primary-soft)), var(--surface) 60%); }
 html[data-theme="light"] .classe-letra,
 html[data-theme="light"] .recomendacao-ordem { color: var(--roxo-forte, var(--text)); }

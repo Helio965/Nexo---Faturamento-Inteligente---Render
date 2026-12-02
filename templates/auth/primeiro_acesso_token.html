@@ -3,14 +3,10 @@
 
 {% block content %}
 <div class="auth-card">
-    <div class="auth-brand">
-        <div class="auth-logo"><img src="{{ url_for('static', filename='img/nexo-cubo-brilho.png') }}" alt="" width="253" height="279" decoding="async"></div>
-        <p class="auth-eyebrow">NEXO <span>Faturamento Inteligente</span></p>
-        <div>
-            <h1 class="auth-title">Bem-vindo(a)! 👋</h1>
-            <p class="auth-sub">{% if usuario and usuario.nome %}{{ usuario.nome.split(' ')[0] }}, defina{% else %}Defina{% endif %} a senha de acesso da sua conta para ativá-la.</p>
-        </div>
-    </div>
+    <header class="auth-card-head">
+        <h1 class="auth-title">Bem-vindo(a)! 👋</h1>
+        <p class="auth-sub">{% if usuario and usuario.nome %}{{ usuario.nome.split(' ')[0] }}, defina{% else %}Defina{% endif %} a senha de acesso da sua conta para ativá-la.</p>
+    </header>
 
     <form method="POST" action="{{ url_for('auth.ativar_acesso', token=token) }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -49,8 +45,8 @@
         </button>
     </form>
 
-    <p class="auth-aside text-center mt-4 mb-0" style="font-size:0.9rem;color:var(--text-muted);">
-        <a href="{{ url_for('auth.login') }}" style="color:#c4a0fb;font-weight:600;text-decoration:none;"><i class="bi bi-arrow-left"></i> Já tenho acesso</a>
+    <p class="auth-aside">
+        <a href="{{ url_for('auth.login') }}"><i class="bi bi-arrow-left"></i> Já tenho acesso</a>
     </p>
 </div>
 <p class="auth-tagline">Nexo: segurança em primeiro lugar.</p>
@@ -65,6 +61,9 @@
       if (!inp) return;
       var mostrar = inp.type === 'password';
       inp.type = mostrar ? 'text' : 'password';
+      var rotulo = mostrar ? 'Ocultar senha' : 'Mostrar senha';
+      btn.setAttribute('aria-label', rotulo);
+      btn.setAttribute('title', rotulo);
       if (ic) ic.className = mostrar ? 'bi bi-eye-slash' : 'bi bi-eye';
     });
   });

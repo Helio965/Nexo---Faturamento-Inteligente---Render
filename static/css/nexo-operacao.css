@@ -1,0 +1,473 @@
+/* Composição dos painéis autenticados e das ferramentas de operação. */
+.admin-indicadores,
+.admin-pendencias {
+    border: 1px solid var(--nx-border);
+    border-radius: var(--nx-radius-lg);
+    background: var(--nx-surface);
+}
+
+.admin-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.35fr);
+}
+
+.admin-indicador {
+    min-width: 0;
+}
+
+.admin-indicador + .admin-indicador {
+    border-inline-start: 1px solid var(--nx-border);
+}
+
+html .admin-indicador .kpi-tile,
+html .admin-indicador .kpi-tile:hover {
+    min-height: 100%;
+    padding: 17px 20px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+}
+
+.admin-indicador .kpi-tile::after {
+    content: none;
+}
+
+.admin-indicador .kpi-top {
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+html .admin-indicador .kpi-tile .kpi-icon {
+    order: -1;
+    width: auto;
+    height: auto;
+    background: transparent;
+    border: 0;
+    line-height: 1;
+}
+
+.admin-indicador .kpi-value {
+    font-size: clamp(1.65rem, 1.95vw, 2rem);
+    overflow-wrap: anywhere;
+}
+
+.admin-indicador--receita {
+    border-block-start: 2px solid var(--nx-primary);
+    border-radius: 0 var(--nx-radius-lg) var(--nx-radius-lg) 0;
+    background: color-mix(in srgb, var(--nx-primary) 9%, var(--nx-surface));
+}
+
+.admin-pendencia {
+    display: grid;
+    grid-template-columns: 1.2rem minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+    padding: 13px 16px;
+    border-inline-start: 3px solid var(--nx-primary);
+    border-radius: var(--nx-radius-lg) var(--nx-radius-lg) 0 0;
+    line-height: 1.5;
+}
+
+.admin-pendencia:first-child:last-child {
+    border-radius: inherit;
+}
+
+.admin-pendencia + .admin-pendencia {
+    border-block-start: 1px solid var(--nx-border);
+    border-radius: 0 0 var(--nx-radius-lg) var(--nx-radius-lg);
+}
+
+.admin-pendencia--atencao {
+    border-inline-start-color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 5%, transparent);
+}
+
+.admin-pendencia > .bi {
+    color: var(--nx-link);
+}
+
+.admin-pendencia--atencao > .bi {
+    color: var(--ambar-texto, var(--warning));
+}
+
+.admin-pendencia p {
+    margin: 2px 0 0;
+    color: var(--nx-muted);
+}
+
+.admin-pendencia a {
+    align-self: center;
+    color: var(--nx-link);
+    font-size: .875rem;
+    font-weight: 650;
+}
+
+.admin-graficos,
+.admin-grafico-carteira {
+    display: grid;
+    gap: 14px;
+}
+
+.admin-graficos {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19.5rem), 1fr));
+}
+
+.admin-graficos > div,
+.admin-grafico-carteira > * {
+    min-width: 0;
+}
+
+.admin-graficos .nexo-card {
+    container-name: grafico-carteira;
+    container-type: inline-size;
+}
+
+.admin-grafico-carteira {
+    align-items: center;
+}
+
+.admin-grafico-carteira #chartStatus {
+    min-height: 180px;
+}
+
+.admin-grafico-legenda {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    font-size: .875rem;
+}
+
+.admin-grafico-serie,
+.admin-grafico-serie dt {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.admin-grafico-serie {
+    justify-content: space-between;
+    overflow-wrap: anywhere;
+}
+
+.admin-grafico-serie dt {
+    font-weight: 550;
+}
+
+.admin-grafico-serie dd {
+    margin: 0;
+    font: 600 .875rem/1.4 var(--nx-mono);
+}
+
+.admin-grafico-marcador {
+    width: .62rem;
+    height: .62rem;
+    flex: none;
+    border-radius: 2px;
+    background: var(--success);
+}
+
+.admin-grafico-serie:nth-child(2) .admin-grafico-marcador {
+    background: var(--warning);
+}
+
+.admin-grafico-serie:nth-child(3) .admin-grafico-marcador {
+    background: var(--danger);
+}
+
+@container grafico-carteira (min-width: 21rem) {
+    .admin-grafico-carteira {
+        grid-template-columns: minmax(0, 1fr) minmax(6.5rem, .74fr);
+        min-height: 240px;
+    }
+}
+
+.admin-homologacao {
+    border-color: color-mix(in srgb, var(--info) 32%, var(--nx-border));
+}
+
+.cliente-abertura.page-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, max(47%, 21rem));
+    align-items: center;
+    gap: clamp(12px, 2vw, 28px);
+}
+
+.cliente-abertura:not(:has(.cliente-proximo)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.cliente-identificacao,
+.cliente-identificacao-meta {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.cliente-identificacao-meta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-top: 6px;
+}
+
+.cliente-identificacao-meta .sub,
+.cliente-identificacao-legal {
+    margin: 0;
+}
+
+.cliente-identificacao-legal {
+    color: var(--nx-muted);
+    font-size: .82rem;
+    line-height: 1.45;
+}
+
+.cliente-identificacao-legal:first-of-type {
+    margin-top: 5px;
+}
+
+.cliente-proximo {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 14px;
+    border: 1px solid var(--nx-border);
+    border-inline-start: 3px solid var(--nx-primary);
+    border-radius: var(--nx-radius-lg);
+    background: var(--nx-surface);
+    overflow-wrap: anywhere;
+}
+
+.cliente-proximo-icone {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: var(--nx-radius);
+    background: var(--primary-soft);
+    color: var(--nx-link);
+}
+
+.cliente-proximo p {
+    margin: 2px 0 0;
+    color: var(--nx-muted);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+
+.cliente-proximo .btn-nexo {
+    white-space: nowrap;
+}
+
+.cliente-recente.nexo-card {
+    border-block-start: 2px solid var(--nx-primary);
+    background: color-mix(in srgb, var(--nx-primary) 8%, var(--nx-surface));
+    box-shadow: none;
+}
+
+.cliente-recente-corpo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+}
+
+.cliente-recente-corpo > div {
+    flex: 1 1 26rem;
+    min-width: 0;
+}
+
+.cliente-recente h2,
+.operacao-chamada h2 {
+    margin: 0 0 5px;
+    font-family: var(--nx-display);
+    font-size: 1.24rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.cliente-recente-corpo p,
+.operacao-chamada p {
+    margin: 0;
+    color: var(--nx-muted);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.operacao-busca.nexo-card-head {
+    justify-content: flex-start;
+}
+
+.operacao-busca .search-box {
+    width: min(100%, 28rem);
+}
+
+.operacao-busca .search-box input {
+    width: 100%;
+}
+
+.operacao-filtros.nexo-card {
+    background: var(--nx-surface);
+    box-shadow: none;
+}
+
+.operacao-chamada.nexo-card,
+.operacao-resumo.nexo-card {
+    border-inline-start: 3px solid var(--nx-primary);
+}
+
+.operacao-chamada h2 i {
+    color: var(--nx-link);
+}
+
+.operacao-revisao {
+    padding: 13px 16px 13px 2.5rem;
+    border: 1px solid var(--nx-border);
+    border-radius: var(--nx-radius);
+    background: var(--nx-surface);
+    color: var(--nx-text);
+}
+
+.operacao-revisao .form-check-input {
+    margin-inline-start: -1.55rem;
+}
+
+.operacao-pronta.nota-pressao {
+    border-color: color-mix(in srgb, var(--success) 28%, var(--nx-border));
+    background: color-mix(in srgb, var(--success) 8%, var(--nx-surface));
+}
+
+.operacao-pronta.nota-pressao > .bi {
+    color: var(--verde-texto, var(--success));
+}
+
+.operacao-relatorios .upload-slot-head {
+    flex-wrap: wrap;
+}
+
+.operacao-relatorios .upload-slot-head .title {
+    overflow-wrap: anywhere;
+}
+
+.operacao-diag-meta.raio-x-meta {
+    margin: 0 0 20px;
+    padding: 12px 15px;
+    border: 1px solid var(--nx-border);
+    border-radius: var(--nx-radius);
+    background: var(--nx-surface);
+    color: var(--nx-muted);
+}
+
+.operacao-diag-meta .bi {
+    color: var(--nx-link);
+}
+
+.operacao-saude {
+    display: block;
+    width: 100%;
+    height: .48rem;
+    margin-top: 8px;
+}
+
+.operacao-saude::-webkit-meter-bar {
+    border: 0;
+    border-radius: 999px;
+    background: var(--nx-surface-raised);
+}
+
+.operacao-saude::-webkit-meter-optimum-value {
+    background: var(--success);
+}
+
+.operacao-saude::-webkit-meter-suboptimum-value {
+    background: var(--warning);
+}
+
+.operacao-saude::-webkit-meter-even-less-good-value {
+    background: var(--danger);
+}
+
+.operacao-planos .plano-card {
+    border-block-start: 2px solid var(--nx-border);
+    background: var(--nx-surface);
+    box-shadow: none;
+}
+
+.operacao-planos .plano-card.is-atual {
+    border-color: color-mix(in srgb, var(--nx-primary) 50%, var(--nx-border));
+    border-block-start-color: var(--nx-primary);
+}
+
+.operacao-planos .plano-modelo {
+    color: var(--nx-link);
+}
+
+.operacao-planos .plano-recurso .bi-hourglass-split {
+    color: var(--ambar-texto, var(--warning));
+}
+
+@media (max-width: 1199.98px) {
+    .admin-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-indicador:nth-child(3) {
+        border-inline-start: 0;
+    }
+
+    .admin-indicador:nth-child(n + 3) {
+        border-block-start: 1px solid var(--nx-border);
+    }
+
+    .admin-indicador--receita {
+        border-radius: 0 0 var(--nx-radius-lg) 0;
+        box-shadow: inset 0 2px 0 var(--nx-primary);
+    }
+
+    .cliente-proximo {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .cliente-proximo .btn-nexo {
+        grid-column: 2;
+        justify-self: start;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .cliente-abertura.page-head {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-pendencia {
+        grid-template-columns: 1rem minmax(0, 1fr);
+    }
+
+    .admin-pendencia a {
+        grid-column: 2;
+        justify-self: start;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .admin-indicadores {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-indicador + .admin-indicador {
+        border-inline-start: 0;
+        border-block-start: 1px solid var(--nx-border);
+    }
+
+    .admin-indicador--receita {
+        border-radius: 0 0 var(--nx-radius-lg) var(--nx-radius-lg);
+    }
+
+    .cliente-proximo .btn-nexo {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+}
